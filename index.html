@@ -1,50 +1,131 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Para ti ❤️</title>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
 
-    <audio controls autoplay loop>
-        <source src="musica.mp3" type="audio/mpeg">
-      </audio>
-      
-    <style>
-        body {
-            font-family: Arial;
-            background: linear-gradient(#ff9a9e, #fad0c4);
-            text-align: center;
-            margin: 0;
-        }
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow-x: hidden;
+}
 
-        h1 {
-            color: white;
-            margin-top: 20px;
-        }
+/* ANIMACIÓN DE CORAZONES */
+.corazon {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: flotar 5s linear infinite;
+}
 
-        img {
-            width: 250px;
-            border-radius: 20px;
-            margin: 15px;
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
-        }
+@keyframes flotar {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
 
-        .frase {
-            font-size: 22px;
-            color: #fff;
-            margin-bottom: 30px;
-        }
-    </style>
+/* TÍTULO */
+h1 {
+    color: white;
+    margin-top: 20px;
+    animation: aparecer 2s ease;
+}
+
+/* IMÁGENES */
+img {
+    width: 250px;
+    border-radius: 20px;
+    margin: 15px;
+    transition: transform 0.3s;
+}
+
+img:hover {
+    transform: scale(1.1);
+}
+
+/* FRASES */
+.frase {
+    font-size: 22px;
+    color: white;
+    animation: aparecer 3s ease;
+}
+
+/* BOTÓN */
+button {
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: red;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: darkred;
+}
+
+/* ANIMACIÓN */
+@keyframes aparecer {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+
 </head>
 
 <body>
 
-<h1>alexander ❤️</h1>
+<h1>Para ti ❤️</h1>
 
+<!-- MÚSICA -->
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('musica').play()">
+🎵 Reproducir música
+</button>
+
+<!-- FOTOS -->
 <img src="foto1.jpg">
 <p class="frase">Desde que llegaste, todo cambió 💕</p>
 
 <img src="foto2.jpg">
 <p class="frase">Eres mi lugar favorito ✨</p>
+
+<!-- BOTÓN SORPRESA -->
+<button onclick="mostrarMensaje()">💌 Sorpresa</button>
+
+<p id="mensaje" style="display:none; font-size:24px; color:white; margin-top:20px;">
+Eres más importante de lo que imaginas ❤️
+</p>
+
+<script>
+// BOTÓN MENSAJE
+function mostrarMensaje() {
+    document.getElementById("mensaje").style.display = "block";
+}
+
+// CORAZONES ANIMADOS
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 500);
+</script>
 
 </body>
 </html>
